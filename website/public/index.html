@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>The Palace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/palace.css">
+</head>
+<body>
+
+<!-- ===================== FULLSCREEN FX ===================== -->
+<div id="fx">
+  <div class="spiral"></div>
+  <div id="stage"></div>
+  <div class="vignette"></div>
+  <div id="popLayer"></div>
+  <div class="breath" title="Breathe with the light"></div>
+  <div class="mantra" id="mantra"></div>
+  <div class="tribute-moment hidden" id="tmBox">
+    <div class="tiara-slot"></div>
+    <h2>Tribute time 💗</h2>
+    <p class="tm-amount" id="tmAmount"></p>
+    <p class="small" id="tmInfo"></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn gold" id="tmSend">Send on Throne</button>
+      <button class="btn ghost" id="tmSkip">Skip</button>
+      <button class="btn danger" id="tmStop">Stop melting</button>
+    </div>
+  </div>
+  <div class="hud">
+    <span class="timer" id="fxTimer">0:00</span>
+    <span class="timer hidden" id="drainBadge" title="Tribute moments are on for this session">💸</span>
+    <button class="btn ghost small hidden" id="fsBtn" title="Back to fullscreen">⛶</button>
+    <button class="btn ghost small" id="muteBtn">🔊</button>
+    <button class="btn ghost small" id="stopFx">Stop</button>
+  </div>
+</div>
+
+<!-- ===================== AUTH ===================== -->
+<div id="auth" class="hidden">
+  <header class="hero" style="padding-top:2.5rem">
+    <div class="tiara-slot"></div>
+    <h1 class="siteName"></h1>
+    <p class="tagline siteTagline"></p>
+  </header>
+  <main class="wrap">
+    <div class="card auth-card">
+      <div class="seg">
+        <button data-auth="signup" class="active">✨ Join the court</button>
+        <button data-auth="login">👑 Return to the palace</button>
+      </div>
+
+      <div id="signupPane">
+        <p class="muted small" style="margin-top:0">This is an adult (18+) fan space. Please read and confirm every point. What we store about you: <a href="/privacy" target="_blank">Privacy</a>.</p>
+        <div class="consent">
+          <label><input type="checkbox" class="gc"> I am 18 or older, and it is legal for me to view adult content where I live.</label>
+          <label><input type="checkbox" class="gc"> I am here by my own choice. This is a consensual game, and I can stop or leave at any time.</label>
+          <label><input type="checkbox" class="gc"> Every task here is free. Nothing requires me to pay. Logged tributes earn points.</label>
+          <label><input type="checkbox" class="gc"> Any tribute I send is voluntary, and never money I need for rent, food, bills or debt.</label>
+        </div>
+        <div class="stack" id="oauthSignup" style="margin-top:1rem"></div>
+        <div class="divider">or with a username</div>
+        <form id="signupForm">
+          <label class="field">Display name<input name="displayName" maxlength="40" required></label>
+          <label class="field">Username <span class="hint">(3–24 letters, numbers, _ or .)</span><input name="username" autocomplete="username" required></label>
+          <label class="field">Password <span class="hint">(8+ characters)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn block" id="signupBtn" disabled>Kneel &amp; enter 💗</button>
+        </form>
+      </div>
+
+      <div id="loginPane" class="hidden">
+        <div class="stack" id="oauthLogin"></div>
+        <div class="divider" id="loginDivider">or with your username</div>
+        <form id="loginForm">
+          <label class="field">Username<input name="username" autocomplete="username" required></label>
+          <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn block">Enter the palace 👑</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="me-chip" id="meChip"></div>
+    <div class="row">
+      <a href="/admin" class="btn gold small hidden" id="adminLink">👑 Admin</a>
+      <button class="btn ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="tiara-slot"></div>
+    <h1 class="siteName"></h1>
+    <p class="tagline siteTagline"></p>
+    <div class="links" id="links"></div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" id="tabs">
+      <button data-tab="home" class="active">Palace</button>
+      <button data-tab="melt">Melt</button>
+      <button data-tab="tasks">Tasks</button>
+      <button data-tab="x">𝕏 Posts</button>
+      <button data-tab="coin" id="coinTabBtn">🪙 Coin</button>
+      <button data-tab="claw">🧸 Claw</button>
+      <button data-tab="gallery">Gallery</button>
+      <button data-tab="tribute">Tribute</button>
+      <button data-tab="profile">Profile</button>
+      </nav>
+
+    <!-- HOME -->
+    <section class="tab active" id="tab-home">
+      <div class="card welcome">
+        <img class="arch portrait" id="homePortrait" alt="">
+        <div>
+          <h2 style="margin-bottom:.2em">Welcome back, <span id="homeName"></span> 💗</h2>
+          <div class="row" id="homePills" style="margin:.4rem 0 .8rem"></div>
+          <p>Melt your mind in the carousel, sink into the Pink Trance, and serve with tasks to earn devotion points.</p>
+          <button class="btn" data-go="melt">🌀 Start melting</button>
+          <button class="btn lilac" data-go="tasks">📜 Draw a task</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sPoints">0</b>Devotion points</div>
+        <div class="stat"><b id="sRank">—</b>Rank</div>
+        <div class="stat"><b id="sTasks">0</b>Tasks done</div>
+        <div class="stat"><b id="sMelt">0</b>Minutes melted</div>
+        <div class="stat"><b id="sStreak">0</b>Day streak</div>
+      </div>
+      <div class="card">
+        <h2>✨ How to earn devotion points</h2>
+        <div class="earn" id="earnList"></div>
+      </div>
+      <div class="card">
+        <h2>📖 Devotion diary</h2>
+        <ul class="log" id="log"></ul>
+      </div>
+    </section>
+
+    <template id="intensityTpl">
+      <div class="row" style="margin:.9rem 0">
+        <label><b>Intensity</b> <input type="range" class="intRange" min="1" step="1"> <span class="lvl intLabel"></span></label>
+      </div>
+    </template>
+
+    <!-- MELT (carousel + floating portraits + spoken mantras, all in one) -->
+    <section class="tab" id="tab-melt">
+      <div class="card">
+        <h2>🌀 Melt · the Pink Trance</h2>
+        <p>Her portraits glide through the centre and float across the screen, mantras pulse in the middle and a voice whispers them to you. Then the pink virus gets in: windows pop up everywhere, big and small, with her portraits and videos inside. (It's only a look: nothing touches your computer, and you can close any window with its ×.) The higher the intensity, the faster it goes and the more windows pile up. Headphones recommended.</p>
+        <div class="intSlot"></div>
+        <div class="row" style="margin-bottom:.8rem">
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="optCarousel"> Centre carousel</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="optFloating"> Floating portraits</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="optPopups"> 💻 Pink virus pop-ups</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="optVoice"> Spoken mantras</label>
+        </div>
+        <div class="row">
+          <label><b>Length</b>
+            <select id="lenSel"><option value="1">1 min</option><option value="3">3 min</option><option value="5" selected>5 min</option><option value="10">10 min</option><option value="20">20 min</option></select>
+          </label>
+          <button class="btn" id="startMelt">Begin melting</button>
+        </div>
+        <p class="muted small" id="meltPointsNote"></p>
+      </div>
+
+      <div class="card" id="drainCard">
+        <h2>💸 Tribute moments <span class="pill wait">optional</span></h2>
+        <p class="muted small">If you switch this on for a session, the Melt asks you for a tribute on Throne at the interval. It's off by default and never carries over to the next session.</p>
+        <div id="drainBody"></div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="tab" id="tab-tasks">
+      <div class="card">
+        <h2>📜 Royal decrees</h2>
+        <p class="muted">A higher intensity unlocks harder decrees.</p>
+        <div class="note" style="margin:.6rem 0" id="penOptBox">
+          <label class="row" style="gap:.5rem;font-weight:700"><input type="checkbox" id="penOpt"> ⚠️ I accept penalty decrees</label>
+          <p class="small" style="margin:.3rem 0 0">Some decrees come with a deadline and a penalty, shown before you accept them. Miss the deadline and you lose <b>devotion points</b>, and may get a punishment decree.</p>
+        </div>
+        <div class="intSlot"></div>
+        <div class="task-box" id="taskBox">Draw a decree from the Princess's deck…</div>
+        <div id="writeBox" class="hidden" style="margin-bottom:1rem">
+          <textarea id="writeIn" maxlength="3000" placeholder="Write it for the Princess…" style="width:100%;min-height:150px"></textarea>
+          <div class="muted small" id="writeCount" style="text-align:right">0 / 3000</div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="drawTask">Draw a decree</button>
+          <button class="btn" id="doneTask" style="display:none">✓ Done</button>
+          <button class="btn gold" id="sendTask" style="display:none">💌 Send to the Princess</button>
+          <button class="btn danger" id="acceptTask" style="display:none">⚔️ Accept the decree</button>
+          <button class="btn ghost" id="skipTask" style="display:none">Skip</button>
+        </div>
+      </div>
+      <div class="card hidden" id="pledgeCard">
+        <h2>⚔️ My accepted decrees</h2>
+        <p class="muted small">Do them before the deadline to earn the points. If time runs out (or you admit you failed), the penalty applies.</p>
+        <ul class="log" id="pledgeList"></ul>
+      </div>
+      <div class="card">
+        <h2>💌 Sent to the Princess</h2>
+        <p class="muted small">Decrees marked ✍️ are written here and sent to the Princess. She reads them herself, and the points are added when she accepts. You can take one back while it's still waiting.</p>
+        <ul class="log" id="subList"></ul>
+      </div>
+    </section>
+
+    <!-- X POSTS -->
+    <section class="tab" id="tab-x">
+      <div class="card">
+        <h2>𝕏 Royal proclamations</h2>
+        <p class="muted" id="xIntro"></p>
+        <div id="xList"></div>
+      </div>
+    </section>
+
+    <!-- COIN DROP -->
+    <section class="tab" id="tab-coin">
+      <div class="card center">
+        <h2>🪙 The Princess's coin drop</h2>
+        <p class="muted">Drop an earned coin and watch it bounce down to one of the 5 royal prizes.</p>
+        <div class="plinko" id="plinko"></div>
+        <div class="row" style="justify-content:center;margin-top:1rem">
+          <button class="btn gold" id="dropBtn">Drop a coin</button>
+        </div>
+        <p class="muted small" id="coinInfo"></p>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-claw"><div class="card center"><h2>Dolly's Royal Claw</h2><p>Free plays · virtual collectibles only</p><div id="clawMachine"><div id="clawArm">╷<br>╰╮╭╯</div><div id="clawPrizes">🎁 🧸 👑 💎 🎀</div></div><div class="row" style="justify-content:center"><button class="btn" id="clawLeft">←</button><button class="btn" id="clawGrab">Grab</button><button class="btn" id="clawRight">→</button></div><p id="clawResult" aria-live="polite"></p><p id="clawCollection"></p></div></section>
+    <!-- GALLERY -->
+    <section class="tab" id="tab-gallery">
+      <div class="card">
+        <h2>🖼️ Portrait gallery</h2>
+        <p class="muted">Click any portrait to start a 1-minute melt from it. 🔒 Locked portraits open up as you earn devotion points.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- TRIBUTE -->
+    <section class="tab" id="tab-tribute">
+      <p class="note pink center"> Your tribute history
+      <div class="grid2">
+        <div class="card">
+          <h2>👑 Send a tribute</h2>
+          <p class="muted small">Choose a gift from the Princess's Throne. It's checked against your budget and logged, then Throne opens in a new tab.</p>
+          <div class="row">
+            <select id="tribItem" style="flex:1;min-width:200px"></select>
+            <input type="number" id="tribIn" min="1" step="1" placeholder="Amount" style="width:120px" class="hidden">
+            <button class="btn gold" id="tribBtn">Log &amp; open Throne</button>
+          </div>
+          <div id="tribMsg"></div>
+          <div class="divider">paid somewhere else?</div>
+          <div class="row">
+            <input type="number" id="manIn" min="1" step="1" placeholder="Amount" style="width:110px">
+            <input id="manNote" placeholder="Where / what" style="flex:1;min-width:120px">
+            <button class="btn ghost" id="manBtn">Log it</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🧾 My tribute history</h2>
+        <p class="muted small">If a payment didn't go through, remove it with ×.</p>
+        <ul class="log" id="tribLog"></ul>
+        <p class="muted small">Lifetime total: <b id="bLife">—</b></p>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="tab" id="tab-profile">
+      <div class="grid2">
+        <div class="card">
+          <h2>🎀 My profile</h2>
+          <form id="profileForm">
+            <label class="field">Display name<input name="displayName" maxlength="40" required></label>
+            <label class="field">About me <span class="hint">(optional, 300 characters)</span><textarea name="bio" maxlength="300"></textarea></label>
+            <label class="field">Fansly username <span class="hint">(the Princess checks your tier herself)</span><input name="fanslyUsername" placeholder="yourname" maxlength="40"></label>
+            <label class="field">Your 𝕏 username <span class="hint">(the name after @, or paste your profile link)</span><input name="xName" placeholder="yourname" maxlength="60"></label>
+            <div class="small" id="xNameLink" style="margin:-.4rem 0 .8rem"></div>
+            <label class="field">Your Discord username <span class="hint">(as shown in Discord under your display name)</span><input name="discordName" placeholder="yourname" maxlength="40"></label>
+            <div class="small" id="discordNameLink" style="margin:-.4rem 0 .8rem"></div>
+            <label class="field">Your name on Throne <span class="hint">(the name shown when you send a gift. Optional: if you fill it in, the Princess sees your Throne gifts on your profile)</span><input name="throneUsername" placeholder="yourthronename" maxlength="40"></label>
+            <button class="btn">Save profile</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>🔗 Connected accounts</h2>
+          <div id="conns"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🔑 Username login</h2>
+        <form id="pwForm" class="row" style="align-items:end">
+          <label class="field hidden" id="pwUserWrap" style="flex:1;min-width:180px;margin:0">Username<input name="username" autocomplete="username"></label>
+          <label class="field hidden" id="pwCurWrap" style="flex:1;min-width:180px;margin:0">Current password<input name="current" type="password" autocomplete="current-password"></label>
+          <label class="field" style="flex:1;min-width:180px;margin:0">New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn ghost" id="pwBtn">Save</button>
+        </form>
+        <p class="muted small" id="pwHint"></p>
+      </div>
+      <div class="card">
+        <h2>🥀 Delete my account</h2>
+        <p class="muted small">Permanently erases your profile, points, diary, budget and tribute history from the palace.</p>
+        <button class="btn danger" id="deleteMe">Delete my account</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="script siteName"></div>
+    18+ only · All content is fictional 2D art · A consensual game between adults · You can leave at any time · <a href="/privacy">Privacy</a>
+  </footer>
+</div>
+
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/claw.js"></script>
+</body>
+</html>

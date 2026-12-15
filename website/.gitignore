@@ -1,0 +1,22 @@
+# Installed packages (recreated by "npm install")
+node_modules/
+
+# SECRETS: passwords and API keys. Never commit these.
+.env
+.env.*
+!.env.example
+
+# Your live data: accounts, settings, uploads, backups. Never commit it.
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

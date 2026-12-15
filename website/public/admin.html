@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Throne Room · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/palace.css">
+<style>
+  .lines{min-height:170px;font-family:Consolas,monospace;font-size:.88rem;width:100%}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:1rem}
+  .mi{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.45rem;font-size:.72rem;word-break:break-all;position:relative}
+  .mi.is-locked{border-color:var(--gold)}
+  .mi img,.mi video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--blush)}
+  .mi .lockflag{position:absolute;top:.8rem;left:.8rem;background:var(--gold-light);color:var(--gold-ink);border-radius:999px;padding:.1em .6em;font-weight:800;font-size:.75rem}
+  .mi select{width:100%;margin-top:.35rem;padding:.3em .5em;font-size:.8rem;border-radius:10px}
+  .mi .row{gap:.25rem;margin-top:.35rem}
+  .sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem}
+  select.tier{padding:.35em .6em;border-radius:10px;font-size:.88rem}
+  #denied{max-width:520px;margin:4rem auto}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 1.2rem}
+  table.itab{border-collapse:collapse;width:100%}
+  table.itab th,table.itab td{padding:.35rem;text-align:center}
+  table.itab th:first-child,table.itab td:first-child{text-align:left}
+  table.itab input{width:80px;padding:.35em .5em;text-align:center}
+  .savebar{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.95);border:2px solid var(--gold-light);border-radius:999px;padding:.4rem .5rem .4rem 1.2rem;box-shadow:var(--shadow)}
+  .savebar .dirty{color:var(--no);font-weight:700;font-size:.88rem}
+  main.wrap{padding-bottom:6rem}
+</style>
+</head>
+<body>
+<div class="card center hidden" id="denied">
+  <div class="tiara-slot"></div>
+  <h2>The throne room is closed</h2>
+  <p class="muted">Only the Princess can enter. Please log in with the admin account first.</p>
+  <a class="btn" href="/">Go to the palace</a>
+</div>
+
+<div id="admin" class="hidden">
+  <div class="topbar">
+    <div class="me-chip" id="meChip"></div>
+    <div class="row"><a class="btn ghost small" href="/">← Back to the palace</a></div>
+  </div>
+  <header class="hero">
+    <div class="tiara-slot"></div>
+    <h1>Throne Room</h1>
+    <p class="tagline">Your court, your content, your rules.</p>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" id="tabs">
+      <button data-tab="court" class="active">👥 My court</button>
+      <button data-tab="subs">💌 Writing <span class="pill gold hidden" id="subBadge"></span></button>
+      <button data-tab="throne">🎁 Throne gifts</button>
+      <button data-tab="points">✨ Points &amp; 𝕏</button>
+      <button data-tab="content">✍️ Content</button>
+      <button data-tab="melt">🌀 Melt</button>
+      <button data-tab="media">🖼️ Media &amp; locks</button>
+    </nav>
+
+    <!-- COURT -->
+    <section class="tab active" id="tab-court">
+      <div class="card">
+        <h2>✨ Overview</h2>
+        <div class="sumgrid" id="summary"></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">👥 Followers</h2>
+          <div class="row">
+            <input id="search" placeholder="Search name, @X, @Fansly…" style="min-width:220px">
+            <select id="filter">
+              <option value="all">Everyone</option>
+              <option value="verify">⏳ Fansly to verify</option>
+              <option value="tier">👑 Has a tier</option>
+              <option value="xyes">𝕏 Follows me</option>
+              <option value="xno">𝕏 Doesn't follow</option>
+              <option value="dyes">💬 In my Discord</option>
+              <option value="dno">💬 Not in my Discord</option>
+            </select>
+          </div>
+        </div>
+        <p class="muted small">To verify a Fansly tier, check the fan's username in your Fansly subscriber list, then pick their tier. Verified fans receive that tier's monthly points automatically. Use ± to give or take points by hand. Budgets and tributes are private to each fan and never shown here.</p>
+        <div class="table-wrap">
+          <table class="court">
+            <thead><tr><th>Fan</th><th>Discord</th><th>𝕏</th><th>Fansly</th><th>Devotion</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- THRONE GIFTS (from the Throne webhook) -->
+    <section class="tab" id="tab-throne">
+      <div class="card">
+        <h2>🔌 Webhook</h2>
+        <div id="whStatus"></div>
+      </div>
+      <div class="card">
+        <h2>✨ Totals</h2>
+        <div class="sumgrid" id="giftTotals"></div>
+      </div>
+      <div class="card">
+        <h2>👑 Top gifters</h2>
+        <div class="table-wrap"><table class="court"><tbody id="topGifters"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">🎁 All gifts</h2>
+          <div class="row">
+            <input id="giftSearch" placeholder="Search gifter, item, message…" style="min-width:220px">
+            <select id="giftFilter">
+              <option value="all">All gifts</option>
+              <option value="linked">From a fan profile</option>
+              <option value="unlinked">Not linked to a profile</option>
+              <option value="anon">Anonymous</option>
+            </select>
+            <button class="btn ghost small" id="giftRefresh">↻ Refresh</button>
+          </div>
+        </div>
+        <p class="muted small">Gifts are matched to fans through the "Your name on Throne" field on their profile.</p>
+        <div class="table-wrap">
+          <table class="court">
+            <thead><tr><th>Gifter</th><th>Gift</th><th>Amount</th><th>Message</th><th>Date</th></tr></thead>
+            <tbody id="giftRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- POINTS & X -->
+    <section class="tab" id="tab-points">
+      <div class="card">
+        <h2>✨ How fans earn points</h2>
+        <div class="pgrid">
+          <label class="field">Daily visit bonus<input type="number" min="0" id="p_dailyVisit"></label>
+          <label class="field">Melt: points per minute<input type="number" min="0" id="p_sessionPerMinute"></label>
+          <label class="field">Melt: max minutes counted per session<input type="number" min="1" id="p_sessionMaxMinutes"></label>
+          <label class="field">Pause between two decrees (seconds)<input type="number" min="0" id="p_taskCooldownSec"></label>
+          <label class="field">Like on one of your 𝕏 posts<input type="number" min="0" id="p_xLike"></label>
+          <label class="field">Repost of one of your 𝕏 posts<input type="number" min="0" id="p_xRepost"></label>
+        </div>
+        <p class="muted small">Points per decree are set on each decree in the Content tab. Logged tributes earn 1 point per whole euro.</p>
+      </div>
+
+      <div class="card">
+        <h2>🪙 Coin drop</h2>
+        <p class="muted small">Each fan earns floor(total logged euros / 5 + devotion points / 50) lifetime coins and drops them on a board with 5 prize slots. The chance is relative: a slot with chance 30 is three times more likely than one with 10. The server decides where the coin lands.</p>
+        <div class="row">
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="cd_enabled"> Coin drop open</label>
+
+        </div>
+        <div class="table-wrap" style="margin-top:.8rem"><table class="itab" id="cdTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>👑 Monthly points per Fansly tier</h2>
+        <p class="muted small">Given once per month to every fan whose tier you verified (or who has the matching Discord role). The tier list itself is edited in Content → Tiers.</p>
+        <div class="pgrid" id="tierPoints"></div>
+      </div>
+
+      <div class="card">
+        <h2>𝕏 Royal proclamations</h2>
+        <p class="muted small">Add the posts you want fans to like and repost. Fans need to link their 𝕏 account to claim points.</p>
+        <label class="field">How are likes and reposts checked?
+          <select id="p_xVerify">
+            <option value="api">Automatically through the 𝕏 API (needs X_BEARER_TOKEN and paid 𝕏 API access)</option>
+            <option value="honor">On trust (fans click "claim" and get the points, nothing is checked)</option>
+          </select>
+        </label>
+        <div id="xApiNote"></div>
+        <div class="row" style="align-items:end">
+          <label class="field" style="flex:2;min-width:240px;margin:0">Post link<input id="newTweetUrl" placeholder="https://x.com/splurgedondolly/status/1234567890"></label>
+          <label class="field" style="flex:1;min-width:160px;margin:0">Label (optional)<input id="newTweetNote" placeholder="New pic ✨"></label>
+          <button class="btn" id="addTweet">Add</button>
+        </div>
+        <ul class="log" id="tweetList" style="margin-top:1rem"></ul>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="tab" id="tab-content">
+      <div class="card">
+        <h2>🎀 Identity &amp; links</h2>
+        <div class="grid2">
+          <label class="field">Name<input id="c_name"></label>
+          <label class="field">Fan name<input id="c_fanName"></label>
+        </div>
+        <label class="field">Tagline<input id="c_tagline"></label>
+        <label class="field">Currency symbol<input id="c_currency" style="max-width:120px"></label>
+        <label class="field">Links <span class="hint">one per line, in the form: Label | https://url</span><textarea id="c_links" class="lines" style="min-height:100px"></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>💸 Throne (tributes)</h2>
+        <p class="muted small">Fans tribute through your Throne. In their Tribute tab they pick one of these items (or "another amount", which opens your Throne page), the tribute is logged against their own monthly budget, then Throne opens. The same items are used for tribute moments during the Melt. Logged tributes earn 1 point per whole euro.</p>
+        <label class="field">Your Throne page link<input id="c_throneUrl" placeholder="https://throne.com/yourname"></label>
+        <label class="field">Your Throne items <span class="hint">one per line, in the form: name | amount | https://throne.com/… link</span>
+          <textarea id="t_items" class="lines" style="min-height:120px" placeholder="Pink ribbon | 5 | https://throne.com/yourname/item/…"></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>👑 Tiers</h2>
+        <div class="grid2">
+          <label class="field">Fansly tiers <span class="hint">one per line, lowest first, same names as on your Fansly</span><textarea id="c_tiers" class="lines" style="min-height:130px"></textarea></label>
+          <label class="field">Discord roles → tier <span class="hint">optional, one per line: roleID | tier name</span><textarea id="c_roleTiers" class="lines" style="min-height:130px" placeholder="123456789012345678 | Tier 1"></textarea></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📜 Decrees (tasks)</h2>
+        <p class="muted small">One per line, in the form: level | points | text. Level 1–5: a decree only appears at that intensity or higher.<br>
+          ✍️ Add <b>| write</b> at the end of a line for a decree that needs your approval: the fan writes their answer and sends it to you (💌 Writing tab), and the points are only given when you accept. Example: <code>3 | 12 | Write a poem for the Princess. | write</code><br>
+          ⚠️ Add <b>| penalty: Name</b> (a name from the Penalties list below) for a decree with a deadline: the fan must accept it first, and if it isn't done in time, the penalty applies. Example: <code>2 | 15 | Drink 2 litres of water today. | penalty: Small slip</code> (both can be combined: <code>… | write | penalty: Disobedience</code>).</p>
+        <textarea id="c_tasks" class="lines" style="min-height:280px"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>⚠️ Penalties</h2>
+        <p class="muted small">What happens when a fan misses the deadline of a penalty decree (or admits they failed). A penalty takes away <b>devotion points</b> and can add a <b>punishment</b>: a new decree they're given, with the same deadline.<br>
+        .</p>
+        <div class="grid2">
+          <label class="field">Deadline to do an accepted decree (hours)<input type="number" id="pen_hours" min="1" max="336"></label>
+          <label class="field">Accepted decrees a fan can carry at once<input type="number" id="pen_max" min="1" max="10"></label>
+        </div>
+        <label class="field">Penalty list <span class="hint">one per line: name | points lost | punishment decree (optional)</span>
+          <textarea id="pen_list" class="lines" style="min-height:120px" placeholder="Small slip | 10 |&#10;Disobedience | 25 | Write &quot;I will obey the Princess&quot; 20 times by hand."></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>🏅 Ranks</h2>
+        <p class="muted small">One per line, in the form: points needed | rank name. Ranks are also used to lock portraits.</p>
+        <textarea id="c_ranks" class="lines" style="min-height:150px"></textarea>
+      </div>
+    </section>
+
+    <!-- WRITING TO APPROVE -->
+    <section class="tab" id="tab-subs">
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">💌 Writing sent to you</h2>
+          <div class="row">
+            <select id="subFilter"><option value="pending">⏳ Waiting for you</option><option value="reviewed">✓ Already reviewed</option></select>
+            <button class="btn ghost small" id="subRefresh">↻ Refresh</button>
+          </div>
+        </div>
+        <p class="muted small">Decrees marked "write" in Content are sent here. Accept to give the points (you can change the number), or reject. Your note is shown to the fan, either way.</p>
+        <div id="subItems"></div>
+      </div>
+    </section>
+
+    <!-- MELT -->
+    <section class="tab" id="tab-melt">
+      <div class="card">
+        <h2>🌀 Melt session</h2>
+        <p class="muted small">The carousel, floating portraits and spoken mantras run together. Choose what is switched on by default; each fan can still switch any of them off.</p>
+        <div class="row">
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="s_carousel"> Centre carousel</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="s_floating"> Floating portraits</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="s_popups"> Pink virus pop-ups</label>
+          <label class="row" style="gap:.4rem"><input type="checkbox" id="s_voice"> Spoken mantras</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💻 Pink virus pop-ups</h2>
+        <p class="muted small">Fake "virus" windows pop up all over the screen at random sizes, with a portrait, sometimes a video, or a silly alert. It's only a look inside the page: every window has a working ×, and Stop / Esc ends everything. How often they appear, how many at once and how long they stay are set per level in the Intensity table below.</p>
+        <label class="field" style="max-width:320px">Chance a window shows a video (%) <span class="hint">only if you have videos in Media</span><input type="number" id="pp_video" min="0" max="100"></label>
+        <div class="grid2">
+          <label class="field">Window titles <span class="hint">one per line</span><textarea id="pp_titles" class="lines" placeholder="dolly.exe"></textarea></label>
+          <label class="field">Messages &amp; alerts <span class="hint">one per line · write {p} to get a loading bar with a %</span><textarea id="pp_msgs" class="lines" placeholder="Installing obedience… {p}%"></textarea></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💸 Tribute moments (Throne)</h2>
+        <p class="muted small">Fans who switch this on for a session see a "Tribute time" pop-up during the Melt. Each fan chooses the interval, which item and a max for the session; every tribute needs their click, and it's always checked against their own monthly budget. The items come from the Throne list in the Content tab; leave it empty to switch the feature off.</p>
+        <div class="grid2">
+          <label class="field">Suggested interval (minutes)<select id="t_default"></select></label>
+          <label class="field">Shortest interval fans can pick (minutes)<select id="t_min"></select></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Intensity</h2>
+        <div class="grid2">
+          <label class="field">Level new fans start at: <span class="lvl" id="defV"></span><input type="range" id="c_intDefault" min="1" max="5"></label>
+          <label class="field">Highest level fans can choose: <span class="lvl" id="maxV"></span><input type="range" id="c_intMax" min="1" max="5"></label>
+        </div>
+        <p class="muted small">What each level does. Times are in seconds. Keep the slide time at 2 seconds or more and the spin at 5 seconds or more, so nothing ever turns into flashing.</p>
+        <div class="table-wrap"><table class="itab" id="intTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>🔊 Voice &amp; audio</h2>
+        <div class="grid2">
+          <label class="field">Background track <span class="hint">upload an audio file in Media, or type a path</span><input id="c_bg" placeholder="media/dolly-voice.mp3"></label>
+          <label class="field">Voice language<input id="c_lang" placeholder="en-US"></label>
+        </div>
+        <label class="row" style="gap:.5rem"><input type="checkbox" id="c_speak"> Read mantras aloud with the browser voice</label>
+        <button class="btn ghost small" id="testVoice" style="margin-top:.6rem">▶ Test voice</button>
+      </div>
+
+      <div class="card">
+        <h2>💬 Mantras</h2>
+        <p class="muted small">One per line.</p>
+        <textarea id="c_mantras" class="lines"></textarea>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="tab" id="tab-media">
+      <div class="card">
+        <h2>⬆️ Upload</h2>
+        <p class="muted small">Images (png, jpg, webp, gif) and videos (mp4, webm) join the gallery and the Melt. Uploading audio (mp3, ogg, wav, m4a) makes it the background track. Uploads are saved immediately.</p>
+        <input type="file" id="picker" multiple accept="image/*,video/mp4,video/webm,audio/*">
+        <p id="uploadStatus" class="muted small"></p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:.2em">🖼️ Media bank &amp; locks <span class="muted small" id="mcount"></span></h2>
+        <p class="muted small">Under each piece, choose who can see it. Locked pieces stay hidden (the file itself is blocked by the server) until a fan reaches that rank. Use ◀ ▶ to reorder.</p>
+        <div class="row">
+          <label class="small"><b>Lock all shown below at:</b> <select id="bulkLock"></select></label>
+          <button class="btn ghost small" id="applyBulk">Apply to all</button>
+        </div>
+        <div class="mgrid" id="mediaList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar">
+    <span id="dirtyNote" class="muted small">All changes saved</span>
+    <button class="btn" id="saveAll">💾 Save &amp; publish</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+<a href="/royal-mail-admin.html">Royal Mail publisher</a></body>
+</html>

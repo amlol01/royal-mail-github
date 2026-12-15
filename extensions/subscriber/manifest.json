@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Dolly's Royal Mail \u2014 Subscriber",
+  "version": "2.2.0",
+  "description": "Opt-in royal announcements and configurable sounds.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "minimum_chrome_version": "116"
+}

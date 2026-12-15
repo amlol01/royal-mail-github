@@ -1,0 +1,452 @@
+{
+  "name": "Princess Dolly",
+  "tagline": "Kneel, gaze, and let your mind melt into pink.",
+  "fanName": "Dollytard",
+  "links": [
+    {
+      "label": "𝕏 Twitter",
+      "url": "https://x.com/splurgedondolly"
+    },
+    {
+      "label": "🌸 Linktree",
+      "url": "https://linktr.ee/splurge4dolly"
+    },
+    {
+      "label": "💬 Discord",
+      "url": "https://discord.gg/YOUR-INVITE-CODE"
+    }
+  ],
+  "throneUrl": "",
+  "currency": "€",
+  "intensity": {
+    "default": 3,
+    "max": 5
+  },
+  "media": [
+    {
+      "type": "image",
+      "src": "images/princess-dolly-01.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-02.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-03.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-04.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-05.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-06.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-07.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-08.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-09.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-10.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-11.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-12.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-13.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-14.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-15.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-16.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-17.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-18.png"
+    },
+    {
+      "type": "image",
+      "src": "images/princess-dolly-19.png"
+    }
+  ],
+  "audio": {
+    "background": "",
+    "speakMantras": true,
+    "voiceLang": "en-US"
+  },
+  "mantras": [
+    "Look into her eyes…",
+    "Pink thoughts only.",
+    "Breathe in… breathe out…",
+    "The Princess is perfect.",
+    "Let your mind go soft.",
+    "Melting… melting…",
+    "Good Dollytard.",
+    "Nothing else matters right now.",
+    "Deeper into pink.",
+    "Obey the Princess."
+  ],
+  "tasks": [
+    {
+      "level": 1,
+      "points": 3,
+      "text": "Drink a full glass of water. The Princess wants her court hydrated. 💧"
+    },
+    {
+      "level": 1,
+      "points": 3,
+      "text": "Say \"Thank you, Princess\" out loud 10 times."
+    },
+    {
+      "level": 1,
+      "points": 5,
+      "text": "Like and repost her latest post on X with a sweet compliment."
+    },
+    {
+      "level": 1,
+      "points": 5,
+      "text": "Greet a fellow Dollytard in the Discord and compliment their devotion."
+    },
+    {
+      "level": 2,
+      "points": 5,
+      "text": "Gaze into the Princess's eyes for 2 full minutes without looking away."
+    },
+    {
+      "level": 2,
+      "points": 8,
+      "text": "Set one of her portraits as your phone wallpaper for 24 hours."
+    },
+    {
+      "level": 2,
+      "points": 8,
+      "text": "Tidy your room. A loyal subject keeps a clean shrine."
+    },
+    {
+      "level": 2,
+      "points": 8,
+      "text": "Go for a 10-minute walk and think only pink thoughts."
+    },
+    {
+      "level": 2,
+      "points": 15,
+      "text": "Drink 2 litres of water before the end of the day.",
+      "penalty": "Small slip"
+    },
+    {
+      "level": 3,
+      "points": 25,
+      "text": "Write the Princess a 100-word thank-you letter before the deadline.",
+      "verify": "write",
+      "penalty": "Disobedience"
+    },
+    {
+      "level": 1,
+      "points": 6,
+      "text": "Write the Princess a sweet good-morning message.",
+      "verify": "write"
+    },
+    {
+      "level": 3,
+      "points": 12,
+      "text": "Write a 3-line poem for the Princess.",
+      "verify": "write"
+    },
+    {
+      "level": 3,
+      "points": 10,
+      "text": "In 50 words, write down why you are devoted to her.",
+      "verify": "write"
+    },
+    {
+      "level": 4,
+      "points": 20,
+      "text": "Write the Princess a letter (at least 150 words) about how her portraits make you feel.",
+      "verify": "write"
+    },
+    {
+      "level": 3,
+      "points": 6,
+      "text": "Write her name in your nicest handwriting 20 times."
+    },
+    {
+      "level": 3,
+      "points": 10,
+      "text": "Make a pink-themed playlist worthy of the Princess and share it."
+    },
+    {
+      "level": 4,
+      "points": 15,
+      "text": "Draw some fan art of the Princess. Skill doesn't matter, effort does."
+    },
+    {
+      "level": 4,
+      "points": 12,
+      "text": "Kneel for 5 minutes in silence while looking at her portrait."
+    },
+    {
+      "level": 4,
+      "points": 12,
+      "text": "Change your Discord status to \"Property of Princess Dolly\" for a day."
+    },
+    {
+      "level": 5,
+      "points": 20,
+      "text": "Do a 10-minute Pink Trance with your phone in another room."
+    },
+    {
+      "level": 5,
+      "points": 18,
+      "text": "Write \"I belong to the Princess\" 50 times by hand and post a photo."
+    },
+    {
+      "level": 5,
+      "points": 20,
+      "text": "Go a full day thinking \"pink\" before every decision. Report back in Discord."
+    }
+  ],
+  "ranks": [
+    [
+      0,
+      "Peasant"
+    ],
+    [
+      25,
+      "Admirer"
+    ],
+    [
+      75,
+      "Page"
+    ],
+    [
+      150,
+      "Lady-in-Waiting"
+    ],
+    [
+      300,
+      "Royal Knight"
+    ],
+    [
+      600,
+      "Melted Mind"
+    ],
+    [
+      1200,
+      "Palace Treasure"
+    ]
+  ],
+  "fanslyTiers": [
+    "Free follower",
+    "Tier 1",
+    "Tier 2",
+    "Tier 3"
+  ],
+  "discordRoleTiers": {},
+  "points": {
+    "sessionPerMinute": 2,
+    "sessionMaxMinutes": 25,
+    "taskCooldownSec": 20,
+    "dailyVisit": 2,
+    "xLike": 5,
+    "xRepost": 10
+  },
+  "tierPoints": {
+    "Free follower": 0,
+    "Tier 1": 50,
+    "Tier 2": 100,
+    "Tier 3": 200
+  },
+  "xVerify": "api",
+  "proclamations": [],
+  "session": {
+    "carousel": true,
+    "floating": true,
+    "popups": true,
+    "voice": true
+  },
+  "popups": {
+    "videoChance": 30,
+    "titles": [
+      "dolly.exe",
+      "pink_virus.exe",
+      "brain_melt.dll",
+      "PrincessUpdate.exe",
+      "⚠ System alert",
+      "dollytard_patch.exe",
+      "obey.bat",
+      "worship_driver.sys"
+    ],
+    "messages": [
+      "Installing obedience… {p}%",
+      "Downloading more Princess… {p}%",
+      "Formatting your thoughts… {p}%",
+      "Your brain has been infected with pink.",
+      "Thinking.exe has stopped responding.",
+      "Princess Dolly is now your default thought.",
+      "Critical error: too much cuteness detected.",
+      "Updating devotion drivers… {p}%",
+      "Resistance.exe not found."
+    ]
+  },
+  "coinDrop": {
+    "enabled": true,
+    "slots": [
+      {
+        "label": "💗 Kiss",
+        "points": 5,
+        "weight": 30
+      },
+      {
+        "label": "🎀 Ribbon",
+        "points": 15,
+        "weight": 15
+      },
+      {
+        "label": "👑 Tiara",
+        "points": 50,
+        "weight": 10
+      },
+      {
+        "label": "🎀 Ribbon",
+        "points": 15,
+        "weight": 15
+      },
+      {
+        "label": "💗 Kiss",
+        "points": 5,
+        "weight": 30
+      }
+    ]
+  },
+  "penalties": {
+    "hours": 24,
+    "maxActive": 3,
+    "list": [
+      {
+        "name": "Small slip",
+        "points": 10,
+        "punishment": ""
+      },
+      {
+        "name": "Disobedience",
+        "points": 25,
+        "punishment": "Write \"I will obey the Princess\" 20 times by hand."
+      }
+    ]
+  },
+  "throne": {
+    "items": [],
+    "defaultEvery": 10,
+    "minEvery": 5
+  },
+  "intensityTable": {
+    "slide": [
+      12,
+      9,
+      6.5,
+      4.5,
+      3
+    ],
+    "mantraEvery": [
+      9,
+      7,
+      5,
+      3.8,
+      2.8
+    ],
+    "floatEvery": [
+      3.5,
+      2.5,
+      1.6,
+      1,
+      0.65
+    ],
+    "floatCross": [
+      16,
+      13,
+      10,
+      8,
+      6
+    ],
+    "floatMax": [
+      3,
+      5,
+      8,
+      12,
+      16
+    ],
+    "popupEvery": [
+      6,
+      4.5,
+      3,
+      2,
+      1.4
+    ],
+    "popupMax": [
+      2,
+      4,
+      6,
+      9,
+      12
+    ],
+    "popupLife": [
+      14,
+      12,
+      10,
+      9,
+      8
+    ],
+    "spin": [
+      70,
+      45,
+      28,
+      16,
+      10
+    ],
+    "spiralOpacity": [
+      0.1,
+      0.16,
+      0.24,
+      0.32,
+      0.4
+    ],
+    "voiceRate": [
+      0.8,
+      0.9,
+      1,
+      1.05,
+      1.15
+    ]
+  }
+}

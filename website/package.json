@@ -1,0 +1,20 @@
+{
+  "name": "princess-palace",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Princess Dolly's Palace: fan site with accounts, Discord/X login and an admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "make-admin": "node make-admin.js",
+    "backup": "node backup.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
